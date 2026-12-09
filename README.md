@@ -1,5 +1,8 @@
 # Conditional Graphical Modeling of Multivariate Cox Processes
 
+[![Code DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25023629.svg)](https://doi.org/10.5281/zenodo.25023629)
+[![Data DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22924735.svg)](https://doi.org/10.5281/zenodo.22924735)
+
 Code to reproduce the simulation study (Section 5) and the analysis of mouse
 hippocampal / entorhinal spike trains (Section 6) of
 
@@ -207,5 +210,6 @@ preprocessing does with them.
 - **License:** MIT, see [`LICENSE`](LICENSE).
 - **Citation:** see [`CITATION.cff`](CITATION.cff) (GitHub's "Cite this repository").
 - **Data:** [doi:10.5281/zenodo.22924735](https://doi.org/10.5281/zenodo.22924735).
-- **Archived release of the code:** the version used for the manuscript is archived on Zenodo:
-  **TODO: DOI badge / link**.
+- **Archived release of the code:** the version used for the manuscript, v1.0.0, is archived on Zenodo:
+  [doi:10.5281/zenodo.25023629](https://doi.org/10.5281/zenodo.25023629)
+  (all versions: [doi:10.5281/zenodo.25023628](https://doi.org/10.5281/zenodo.25023628)).

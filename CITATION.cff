@@ -1,6 +1,7 @@
 # Citation metadata. GitHub shows a "Cite this repository" button from this file,
 # and Zenodo reads it when archiving a release.
-# TODO before release: the Zenodo DOI of the code archive (not the data DOI below).
+# doi below: the archived v1.0.0 used for the manuscript (concept DOI for all versions:
+# 10.5281/zenodo.25023628). The dataset has its own DOI, under references.
 cff-version: 1.2.0
 message: "If you use this code, please cite the manuscript and this software."
 title: "Code for: Conditional Graphical Modeling of Multivariate Cox Processes"
@@ -13,7 +14,8 @@ authors:
 license: MIT
 repository-code: "https://github.com/jasenzhang1/conditional-graphical-cox-process"
 version: 1.0.0
-# doi: 10.5281/zenodo.XXXXXXX
+doi: 10.5281/zenodo.25023629
+date-released: 2026-12-09
 preferred-citation:
   type: article
   title: "Conditional Graphical Modeling of Multivariate Cox Processes"
