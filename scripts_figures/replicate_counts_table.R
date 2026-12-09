@@ -70,17 +70,18 @@ cell <- function(ID, s, w) {
   if (length(v) == 0 || is.na(v)) "0" else as.character(v)
 }
 # LaTeX table: weeks x (strain, stratum, mouse), windows used; "--" = no session
-# that week. Column order: Tau rest | Tau run || WT rest | WT run.
+# that week. Column order: Tau rest | Tau run || WT rest | WT run (needs multirow).
 col_order <- list(list(c("Tau1", "Tau2", "Tau3"), "resting"), list(c("Tau1", "Tau2", "Tau3"), "running"),
                   list(c("WT1", "WT2", "WT3"), "resting"),    list(c("WT1", "WT2", "WT3"), "running"))
 row_cells <- function(f) unlist(lapply(col_order, function(g) sapply(g[[1]], function(ID) f(ID, g[[2]]))))
 total <- function(ID, s) sum(counts[mouse == ID & stratum == s, used], na.rm = TRUE)
 lines <- c(
-  "\\begin{tabular}{l|rrr|rrr||rrr|rrr}",
+  "\\begin{tabular}{|c|rrr|rrr||rrr|rrr|}",
   "\\hline",
-  " & \\multicolumn{6}{c||}{\\textbf{Tau}} & \\multicolumn{6}{c}{\\textbf{WT}} \\\\",
-  " & \\multicolumn{3}{c|}{\\textbf{Rest}} & \\multicolumn{3}{c||}{\\textbf{Run}} & \\multicolumn{3}{c|}{\\textbf{Rest}} & \\multicolumn{3}{c}{\\textbf{Run}} \\\\",
-  paste0("\\textbf{Week} & ", paste0("\\textbf{", rep(c(1, 2, 3), 4), "}", collapse = " & "), " \\\\"),
+  "\\multirow{3}{*}{\\textbf{Week}} & \\multicolumn{6}{c||}{\\textbf{Tau}} & \\multicolumn{6}{c|}{\\textbf{WT}} \\\\",
+  "\\cline{2-13}",
+  " & \\multicolumn{3}{c|}{\\textbf{Rest}} & \\multicolumn{3}{c||}{\\textbf{Run}} & \\multicolumn{3}{c|}{\\textbf{Rest}} & \\multicolumn{3}{c|}{\\textbf{Run}} \\\\",
+  paste0(" & ", paste0("\\textbf{", rep(c(1, 2, 3), 4), "}", collapse = " & "), " \\\\"),
   "\\hline",
   sapply(weeks, function(w) paste0("\\textbf{", w, "} & ", paste(row_cells(function(ID, s) cell(ID, s, w)), collapse = " & "), " \\\\")),
   "\\hline",
