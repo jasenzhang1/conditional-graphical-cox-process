@@ -57,7 +57,7 @@ counts <- rbindlist(out, fill = TRUE)
 setcolorder(counts, c("mouse", "stratum", "week", "windows", "used", "median_usable_per_neuron", "p"))
 fwrite(counts, "tables/replicate_counts.csv")
 
-# LaTeX table: weeks x (mouse, stratum), windows used; "--" = no session that week
+# helpers for the LaTeX table
 weeks <- sort(unique(unlist(lapply(IDs, function(ID) {
   load(file.path("data", paste0(ID, "_t10_data.rda"))); unique(LGCP_data[[3]]$age)
 }))))
@@ -69,19 +69,23 @@ cell <- function(ID, s, w) {
   v <- counts[mouse == ID & stratum == s & week == w, used]
   if (length(v) == 0 || is.na(v)) "0" else as.character(v)
 }
+# LaTeX table: weeks x (strain, stratum, mouse), windows used; "--" = no session
+# that week. Column order: Tau rest | Tau run || WT rest | WT run.
+col_order <- list(list(c("Tau1", "Tau2", "Tau3"), "resting"), list(c("Tau1", "Tau2", "Tau3"), "running"),
+                  list(c("WT1", "WT2", "WT3"), "resting"),    list(c("WT1", "WT2", "WT3"), "running"))
+row_cells <- function(f) unlist(lapply(col_order, function(g) sapply(g[[1]], function(ID) f(ID, g[[2]]))))
+total <- function(ID, s) sum(counts[mouse == ID & stratum == s, used], na.rm = TRUE)
 lines <- c(
-  "\\begin{tabular}{r*{12}{r}}",
-  "\\toprule",
-  paste0(" & ", paste0("\\multicolumn{2}{c}{", IDs, "}", collapse = " & "), " \\\\"),
-  paste0(paste0("\\cmidrule(lr){", seq(2, 12, 2), "-", seq(3, 13, 2), "}"), collapse = ""),
-  paste0("Week & ", paste(rep(c("Rest", "Run"), 6), collapse = " & "), " \\\\"),
-  "\\midrule",
-  sapply(weeks, function(w) paste0(w, " & ", paste(unlist(lapply(IDs, function(ID)
-    sapply(names(strata), function(s) cell(ID, s, w)))), collapse = " & "), " \\\\")),
-  "\\midrule",
-  paste0("Total & ", paste(unlist(lapply(IDs, function(ID) sapply(names(strata), function(s)
-    sum(counts[mouse == ID & stratum == s, used], na.rm = TRUE)))), collapse = " & "), " \\\\"),
-  "\\bottomrule",
+  "\\begin{tabular}{l|rrr|rrr||rrr|rrr}",
+  "\\hline",
+  " & \\multicolumn{6}{c||}{\\textbf{Tau}} & \\multicolumn{6}{c}{\\textbf{WT}} \\\\",
+  " & \\multicolumn{3}{c|}{\\textbf{Rest}} & \\multicolumn{3}{c||}{\\textbf{Run}} & \\multicolumn{3}{c|}{\\textbf{Rest}} & \\multicolumn{3}{c}{\\textbf{Run}} \\\\",
+  paste0("\\textbf{Week} & ", paste0("\\textbf{", rep(c(1, 2, 3), 4), "}", collapse = " & "), " \\\\"),
+  "\\hline",
+  sapply(weeks, function(w) paste0("\\textbf{", w, "} & ", paste(row_cells(function(ID, s) cell(ID, s, w)), collapse = " & "), " \\\\")),
+  "\\hline",
+  paste0("\\textbf{Total} & ", paste(row_cells(total), collapse = " & "), " \\\\"),
+  "\\hline",
   "\\end{tabular}")
 writeLines(lines, "tables/replicate_counts.tex")
 cat("wrote tables/replicate_counts.csv and tables/replicate_counts.tex\n")
