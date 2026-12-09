@@ -9,7 +9,7 @@
 
 IDs=("Tau1" "Tau2" "Tau3" "WT1" "WT2" "WT3")   # mice
 movement=(1 0)                                  # strata, paired with VR below:
-VR=(1 1)                                        #   m1vr1 = moving, VR on; m0vr1 = resting, VR on
+VR=(1 1)                                        #   m1vr1 = running, VR on; m0vr1 = resting, VR on
 
 time_scale=10                   # window (replicate) length in seconds
 m=30                            # time grid points per window

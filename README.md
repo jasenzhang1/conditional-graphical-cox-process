@@ -14,7 +14,7 @@ The spike-train data are archived on Zenodo:
 
 The method estimates a graph among point processes (neurons) whose edges change
 with a continuous covariate (here, age in weeks), within strata of a discrete
-covariate (moving / resting), and selects thresholds with the locally weighted
+covariate (running / resting), and selects thresholds with the locally weighted
 GIC (lwGIC).
 
 ---
@@ -94,7 +94,7 @@ only argument.
 | `simulation_paper.sh` | `make simulations` | Section 5: six settings, n<sub>large</sub> = 4000, n ∈ {500, 1000, 2000, 4000}, 50 replications, 6 query points, p = 16 |
 | `simulation_quick.sh` | `make quick-test` | one setting, n = 40, 1 replication, 3 query points |
 | `simulation_small.sh` | | n<sub>large</sub> = 500, n ∈ {100, 250, 500}, replications 11–50 |
-| `analysis_paper.sh` | `make analysis` | Section 6: six mice, strata (moving, VR on) and (resting, VR on), 10 s windows, 5-event replicate filter, top 50 neurons per region, h<sub>Y</sub> = 0.001, 5% lwGIC connectivity floor |
+| `analysis_paper.sh` | `make analysis` | Section 6: six mice, strata (running, VR on) and (resting, VR on), 10 s windows, replicate filter of 0.5 spikes per second (5 spikes per window), top 50 neurons per region from a pool of the 75 most active, h<sub>Y</sub> = 0.001, 5% lwGIC connectivity floor |
 | `analysis_sensitivity.sh` | | h<sub>Y</sub> = 0.0003, connectivity floors 1%, 2%, …, 15% |
 
 The six simulation settings cross three topologies (hub, complete,
