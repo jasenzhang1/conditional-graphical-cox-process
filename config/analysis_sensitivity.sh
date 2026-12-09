@@ -1,5 +1,5 @@
 # ------------------------------------------------------------------------------
-# Bandwidth and connectivity-floor sensitivity run (h_Y = 0.0003, floor 1%-15%).
+# Bandwidth and connectivity-floor sensitivity run (gamma = 0.0003, i.e. h_Y about 41 weeks; floor 1%-15%).
 #
 #
 #   ./scripts_exec/run_data_analysis.sh config/analysis_sensitivity.sh
@@ -20,7 +20,7 @@ max_processes=10000             # no cap on the number of neurons
 region="BOTH_100_NORMALIZED"    # largest-clique retention, then top 50 neurons per region
 
 y_c_structure="week_only"       # conditioning variable: age in weeks
-y_c_bandwidth=0.0003            # h_Y
+y_c_bandwidth=0.0003            # gamma in exp(-gamma * (week difference)^2), not h_Y: h_Y = 1/sqrt(2 * gamma), about 41 weeks
 min_connect_pcts=($(seq 0.01 0.01 0.15))   # lwGIC connectivity floors 1%, 2%, ..., 15%
 eigen_setting="only_joint"
 global_thresh_method="neither"
