@@ -266,7 +266,7 @@ visualize_accuracy_CI_across_yc <- function(results_folder, mode, n_reps, adj_ty
       
       p <- ggplot(plot_data, aes(x = y_yc, y = accuracy, color = suffix, fill = suffix)) +
         geom_smooth(method = "loess", alpha = 0.3, linewidth = 1.2, level = 0.95, se = TRUE) +
-        labs(title = paste("Accuracy at n =", current_n), x = "Time", y = "Accuracy")
+        labs(title = paste("Accuracy at n =", current_n), x = "Covariate (y)", y = "Accuracy")
       
       p <- apply_beamer_theme(p, vert_dashed_line)
       
@@ -284,7 +284,7 @@ visualize_accuracy_CI_across_yc <- function(results_folder, mode, n_reps, adj_ty
     
     p <- ggplot(plot_data, aes(x = y_yc, y = accuracy, color = n_factor, fill = n_factor)) +
       geom_smooth(method = "loess", alpha = 0.2, size = 1.2, level = 0.95, se = TRUE) +
-      labs(x = "Time", y = "Accuracy", color = "Sample Size (n)", fill = "Sample Size (n)")
+      labs(x = "Covariate (y)", y = "Accuracy", color = "Sample Size (n)", fill = "Sample Size (n)")
     
     p <- apply_beamer_theme(p, vert_dashed_line)
     
@@ -463,7 +463,7 @@ visualize_metric_CI_across_yc_faceted <- function(metric, metric_title, mode, ou
     ) +
     labs(
       title = fig_title,
-      x     = "Time",
+      x     = "Covariate (y)",
       y     = metric_title
     )
   
@@ -670,8 +670,8 @@ visualize_accuracy_heatmap_across_yc <- function(results_folder, truth_file, adj
       name_map[truth_orig_name] <- "truth"
     }
     
-    # Rename items of step_12b (the y queries) as "Time: 0.2", and also "Time: 0.0" as opposed to "t = 0"
-    names(step_12b) <- paste0("Time: ", sprintf("%.1f", as.numeric(names(step_12b))))
+    # Rename items of step_12b (the y queries) as "y = 0.2" (the covariate, not the within-window time t)
+    names(step_12b) <- paste0("y = ", sprintf("%.1f", as.numeric(names(step_12b))))
     
     # Filter and Rename the model types inside each y-item
     step_12b_v2 <- lapply(step_12b, function(x) {

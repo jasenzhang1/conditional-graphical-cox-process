@@ -2006,7 +2006,7 @@ visualize_strata_all_mice_v2 <- function(results_folder, all_weeks, time_scale, 
     plot_data$Col_ID <- factor(plot_data$Col_ID, levels = all_weeks)
     if (output == "adj") {
       plot_data$Region_Type <- factor(plot_data$Region_Type,
-                                      levels = c("HIP_HIP", "EHC_EHC", "HIP_EHC"))
+                                      levels = c("HIP_HIP", "HIP_EHC", "EHC_EHC"))
     }
     
     # ------------------------------------------------------------------------
@@ -2088,12 +2088,13 @@ visualize_strata_all_mice_v2 <- function(results_folder, all_weeks, time_scale, 
                              fill = Region_Type)) +
         scale_fill_manual(
           name   = "Edge Type",
+          breaks = c("HIP_HIP", "HIP_EHC", "EHC_EHC"),  # same order as Figures 4, S4 and S5
           values = c(HIP_HIP = COL_HIP_HIP,
-                     EHC_EHC = COL_EHC_EHC,
-                     HIP_EHC = COL_HIP_EHC),
+                     HIP_EHC = COL_HIP_EHC,
+                     EHC_EHC = COL_EHC_EHC),
           labels = c(HIP_HIP = "HIP–HIP",
-                     EHC_EHC = "EHC–EHC",
-                     HIP_EHC = "HIP–EHC"),
+                     HIP_EHC = "HIP–EHC",
+                     EHC_EHC = "EHC–EHC"),
           na.value = "transparent"
         ) +
         guides(fill = guide_legend(
