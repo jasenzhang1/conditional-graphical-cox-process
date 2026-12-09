@@ -1,9 +1,13 @@
-# Conditional Graphical Models for Multivariate Cox Processes
+# Conditional Graphical Modeling of Multivariate Cox Processes
 
 Code to reproduce the simulation study (Section 5) and the analysis of mouse
 hippocampal / entorhinal spike trains (Section 6) of
 
-> **TODO: authors, title, journal / arXiv link**
+> Jasen Zhang, Shuoxun Xu, Kuang-Yao Lee, Theodore Zwang, Lexin Li, and Andrew Holbrook.
+> *Conditional Graphical Modeling of Multivariate Cox Processes.* Manuscript, 2026.
+
+The spike-train data are archived on Zenodo:
+[doi:10.5281/zenodo.22924735](https://doi.org/10.5281/zenodo.22924735) (see [Data](#data)).
 
 The method estimates a graph among point processes (neurons) whose edges change
 with a continuous covariate (here, age in weeks), within strata of a discrete
@@ -32,7 +36,8 @@ If it finishes without errors, the full runs below will work.
 |---|---|---|
 | `make simulations` | Section 5: 6 settings × n ∈ {500, 1000, 2000, 4000} × 50 replications, then the simulation figures | `simu_results/`, `figures/simulations/` |
 | `make simulation-figures` | redraw the simulation figures from saved results | `figures/simulations/` |
-| `make analysis` | Section 6: every mouse in both strata, at every observed week (needs the data, see [Data](#data)) | `mice_results/paper/` |
+| `make data` | download the spike-train data from Zenodo (see [Data](#data)) | `data/` |
+| `make analysis` | Section 6: every mouse in both strata, at every observed week | `mice_results/paper/` |
 | `make analysis-figures` | draw the data analysis figures from saved results | `figures/data_analysis/` |
 | `make all` | all of the above | |
 
@@ -48,14 +53,27 @@ Progress is logged per dataset in `script_outputs/`.
 
 ### Figures and tables
 
-<!-- TODO: confirm each row against the manuscript -->
+`make simulation-figures` runs `scripts_figures/simulation_figures.R` and
+`make analysis-figures` runs `scripts_figures/data_analysis_figures.R`.
 
-| Manuscript | Produced by | File |
+| Manuscript | Content | File |
 |---|---|---|
-| Figure 1 | `scripts_figures/simulation_figures.R` | `figures/simulations/local_accuracy_faceted_2x3.png` **(to confirm)** |
-| Figures S1–S2 | `scripts_figures/simulation_figures.R` | `figures/simulations/local_<metric>_faceted_2x3.png`, `<setting>_metrics_CI_plots.pdf`, `<setting>_local_heatmap_combined_n.png` **(to confirm)** |
-| Figures 2–3 | `scripts_figures/data_analysis_figures.R` | `figures/data_analysis/edge_sets_all_mice_*.png`, `edge_stability_*.png` **(to confirm)** |
-| Figures S3–S6 | `scripts_figures/data_analysis_figures.R` | `figures/data_analysis/edge_regional_proportion.png`, `median_degree.png`, `degree_ridgeline.png`, `edge_sets_<mouse>.png` **(to confirm)** |
+| Figure 1 | classification accuracy of the six simulation designs | `figures/simulations/local_accuracy_faceted_2x3.png` |
+| Figure 2 | estimated edge sets, hub design, linear trend, one replication | `figures/simulations/hub_block_v2_local_heatmap_combined_n.png` |
+| Figure 3 | example spike trains with VR and running periods | not drawn by this code (illustration of the raw recordings) |
+| Figure 4 | estimated graphs of Tau2 by week and behavioral state | `figures/data_analysis/edge_sets_Tau2.png` (weeks 26–33 shown) |
+| Figure 5 | normalized node degree over weeks, all mice and states | `figures/data_analysis/degree_ridgeline.png` |
+| Figure S1 | simulation designs | not drawn by this code (schematic) |
+| Figure S2 | estimated graphs of all six mice, resting (a) and running (b) | `figures/data_analysis/edge_sets_all_mice_*.png` |
+| Figure S3 | Jaccard similarity of the estimated edge sets | `figures/data_analysis/edge_stability.png` |
+| Figure S4 | proportions of HIP-HIP, HIP-EHC and EHC-EHC edges | `figures/data_analysis/edge_regional_proportion.png` |
+| Figure S5 | estimated graphs of the WT mice, resting, weeks 19–26 | `figures/data_analysis/edge_sets_all_mice_*.png` (WT rows, weeks 19–26 shown) |
+
+`simulation_figures.R` also writes the other accuracy metrics
+(`local_<metric>_faceted_2x3.png`), per-design confidence-interval plots
+(`<setting>_metrics_CI_plots.pdf`) and the heatmaps of the other designs;
+`data_analysis_figures.R` also writes `median_degree.png` and one
+`edge_sets_<mouse>.png` per mouse.
 
 Per-setting and per-mouse diagnostics (intensity estimates ρ<sub>i</sub>(t) and
 ρ<sub>ij</sub>(s, t), covariance functions, eigenfunctions, Hilbert–Schmidt norms,
@@ -112,7 +130,7 @@ functions/                  R functions, loaded by 00_function_wrapper.R and 20_
                             KL coefficients, conditional correlation, GIC, graph estimation
   21*-26*                   simulation: graph structures, finite-basis processes, event generation
   28*, 31*-35*, 98*         visualization
-data/                       spike-train data (not included, see data/README.md)
+data/                       spike-train data (download from Zenodo, see data/README.md)
 install/install_packages.R  package installation (make install)
 DESCRIPTION, renv.lock      R dependencies and exact versions
 ```
@@ -172,13 +190,22 @@ few GB per dataset while it is being fitted.
 
 ## Data
 
-The spike-train data (Zwang et al., 2025) are not redistributed here.
-[`data/README.md`](data/README.md) explains how to obtain them, which files to
-place in `data/`, and what the preprocessing does.
+The spike-train data (Zwang et al., 2025) are archived on Zenodo,
+[doi:10.5281/zenodo.22924735](https://doi.org/10.5281/zenodo.22924735)
+(open access, CC BY 4.0), and are not stored in this repository.
+
+```bash
+make data          # downloads the seven data files (39 MB) into data/
+make analysis
+```
+
+[`data/README.md`](data/README.md) lists the files and describes what the
+preprocessing does with them.
 
 ## Citation, license and archive
 
 - **License:** MIT, see [`LICENSE`](LICENSE).
 - **Citation:** see [`CITATION.cff`](CITATION.cff) (GitHub's "Cite this repository").
-- **Archived release:** the version used for the manuscript is archived on Zenodo:
+- **Data:** [doi:10.5281/zenodo.22924735](https://doi.org/10.5281/zenodo.22924735).
+- **Archived release of the code:** the version used for the manuscript is archived on Zenodo:
   **TODO: DOI badge / link**.

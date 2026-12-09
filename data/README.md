@@ -1,14 +1,19 @@
 # Data
 
 The data analysis (Section 6) uses the in vivo spike-train recordings of
-Zwang et al. (2025). The data are not redistributed in this repository.
+Zwang et al. (2025). They are archived on Zenodo and are not stored in this
+repository.
 
 ## Getting the data
 
-<!-- TODO: replace with the actual source and access terms -->
-1. Request / download the recordings from: **TODO: data source URL or contact**
-   (access terms: **TODO**).
-2. Place the following files directly in this folder (`data/`):
+The seven files are archived on Zenodo as *Longitudinal Spike Train for
+Conditional Graphical Modeling* (T. Zwang and A. Holbrook),
+[doi:10.5281/zenodo.22924735](https://doi.org/10.5281/zenodo.22924735),
+open access under the [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) license.
+
+From the repository root, `make data` downloads them into this folder and skips
+files already present. To download by hand instead, take them from the record
+and place them directly in this folder (`data/`):
 
 | File | Contents |
 |---|---|

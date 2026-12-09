@@ -13,21 +13,32 @@ ANALYSIS_CONFIG ?= config/analysis_paper.sh
 MAX_JOBS        ?=
 export MAX_JOBS
 
-.PHONY: help install quick-test simulations simulation-figures analysis analysis-figures all clean-temp
+.PHONY: help install data quick-test simulations simulation-figures analysis analysis-figures all clean-temp
 
 help:
 	@echo "make install             install R packages (renv.lock)"
+	@echo "make data                download the spike-train data from Zenodo into data/"
 	@echo "make quick-test          smoke test: one simulation setting, tiny n (~5-10 min on 4 cores)"
-	@echo "make simulations         Section 5: all settings, fits, and Figure 1 / S1-S2"
+	@echo "make simulations         Section 5: all settings, fits, and Figures 1-2"
 	@echo "make simulation-figures  redraw the Section 5 figures from saved results"
-	@echo "make analysis            Section 6: fit every mouse in both strata (needs data/, see data/README.md)"
-	@echo "make analysis-figures    draw the Section 6 figures (Figures 2-3, S3-S6) from saved results"
+	@echo "make analysis            Section 6: fit every mouse in both strata (needs the data: make data)"
+	@echo "make analysis-figures    draw the Section 6 figures (Figures 4-5, S2-S5) from saved results"
 	@echo "make all                 simulations + analysis + all figures"
 	@echo ""
 	@echo "Settings: SIM_CONFIG=$(SIM_CONFIG)  ANALYSIS_CONFIG=$(ANALYSIS_CONFIG)"
 
 install:
 	Rscript install/install_packages.R
+
+# spike-train data (Zwang et al., 2025), doi:10.5281/zenodo.22924735, CC BY 4.0
+DATA_URL   = https://zenodo.org/records/22924735/files
+DATA_FILES = Tau1_t10_data.rda Tau2_t10_data.rda Tau3_t10_data.rda WT1_t10_data.rda WT2_t10_data.rda WT3_t10_data.rda Brain_Region.RData
+
+data:
+	@for f in $(DATA_FILES); do \
+	  if [ -f data/$$f ]; then echo "data/$$f already present"; \
+	  else echo "downloading $$f"; curl -fL --retry 3 -o data/$$f "$(DATA_URL)/$$f?download=1" || exit 1; fi; \
+	done
 
 quick-test:
 	./scripts_exec/run_simulations.sh config/simulation_quick.sh

@@ -1,4 +1,4 @@
-# Spike-train data: not redistributed, see data/README.md
+# Spike-train data: archived on Zenodo (doi:10.5281/zenodo.22924735), not tracked here; see data/README.md
 data/*
 !data/README.md
 *.zip
