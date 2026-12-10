@@ -29,15 +29,19 @@ and place them directly in this folder (`data/`):
 `functions/00e_preprocessing.R`), for each mouse and stratum:
 
 1. keeps the 10-second windows (replicates) of the stratum: VR on, and
-   movement = 1 (moving) or 0 (resting);
+   movement = 1 (running) or 0 (resting);
 2. pre-selects the 75 most active neurons per region (hippocampus, entorhinal
-   cortex) by total spike count;
+   cortex) by total spike count over all windows of the dataset (every week,
+   both movement states, VR on or off);
 3. in each stratum separately, repeats until nothing changes:
    (a) drops a (window, neuron) replicate with fewer than 5 spikes, and
    (b) keeps the largest clique of neurons in which every pair shares at least
-   one window, so that every pairwise intensity can be estimated;
-4. intersects the surviving neurons across the two strata, so both strata use
+   one window, so that every pairwise intensity can be estimated (an exact
+   maximum clique, `igraph::largest_cliques`; ties go to the clique with the
+   most spikes);
+4. keeps the neurons that are in the clique of both strata, so both strata use
    the same neurons;
 5. keeps the top 50 neurons per region, ranked by spike count over VR-on
-   windows (`region = "BOTH_100_NORMALIZED"`);
+   windows of the two strata pooled (`region = "BOTH_100_NORMALIZED"`); a
+   region with fewer than 50 neurons left after step 4 keeps them all;
 6. writes `mice_data/week_only/<ID>_<stratum>_t10.RData`, the input to fitting.

@@ -9,7 +9,7 @@
 
 IDs=("Tau1" "Tau2" "Tau3" "WT1" "WT2" "WT3")   # mice
 movement=(1 0)                                  # strata, paired with VR below:
-VR=(1 1)                                        #   m1vr1 = moving, VR on; m0vr1 = resting, VR on
+VR=(1 1)                                        #   m1vr1 = running, VR on; m0vr1 = resting, VR on
 
 time_scale=10                   # window (replicate) length in seconds
 m=30                            # time grid points per window
@@ -20,7 +20,7 @@ max_processes=10000             # no cap on the number of neurons
 region="BOTH_100_NORMALIZED"    # largest-clique retention, then top 50 neurons per region
 
 y_c_structure="week_only"       # conditioning variable: age in weeks
-y_c_bandwidth=0.001             # h_Y
+y_c_bandwidth=0.001             # gamma in exp(-gamma * (week difference)^2), not h_Y: h_Y = 1/sqrt(2 * gamma), about 22 weeks
 min_connect_pcts=(0.05)         # lwGIC connectivity floor: 5% of possible edges
 eigen_setting="only_joint"
 global_thresh_method="neither"

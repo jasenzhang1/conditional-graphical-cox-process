@@ -129,7 +129,7 @@ convert_data_for_storage <- function(LGCP_data, df_brain_region, ID, y_c_structu
   #                                               'BOTH_100_NORMALIZED' - top 50 per region by spikes within the VR-on union
   #                                                                       (m0vr1 + m1vr1), subject to the constraint that every
   #                                                                       neuron pair has at least one co-active replicate in BOTH
-  #                                                                       m0vr1 AND m1vr1 strata. A greedy maximum-clique approach
+  #                                                                       m0vr1 AND m1vr1 strata. An exact maximum clique (igraph::largest_cliques)
   #                                                                       is used jointly on both strata before trimming to the
   #                                                                       top 50 per region.
   # - time_scale           (integer)              seconds per replicate
